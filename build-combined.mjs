@@ -18,8 +18,16 @@ const CDN = "https://tparis7.github.io/Platform-Page/";
 // Asset cache-buster: bump this whenever shots/ or images/ change so browsers
 // refetch them. combined.js itself is busted by the loader's ?v= (Webflow
 // Page Settings); this covers the image URLs combined.js references.
-const ASSET_VER = "20260917a";
-const html = readFileSync(new URL("./index.html", import.meta.url), "utf8");
+const ASSET_VER = "20261128a";
+// Optional arguments: node build-combined.mjs [input.html] [output.js]. With none it builds the live page
+// (index.html -> platform-combined.js). A draft builds beside it, e.g.
+//   node build-combined.mjs index-next.html platform-combined-next.js
+const IN = process.argv[2] || "index.html";
+const OUT = process.argv[3] || "platform-combined.js";
+const html = readFileSync(new URL(`./${IN}`, import.meta.url), "utf8");
+// Page script the bundle shares with the standalone page: whatever sits between the @shared-js markers in
+// the input is copied in as is (it must not rely on class names, which this build renames). Empty if absent.
+const sharedJs = (html.match(/\/\* @shared-js:start[\s\S]*?\*\/([\s\S]*?)\/\* @shared-js:end \*\//) || [null, ""])[1].trim();
 
 // ---- extract pieces --------------------------------------------------------
 const css = html.match(/<style>([\s\S]*?)<\/style>/)[1];
@@ -192,9 +200,9 @@ const js = `/* platform-combined.js v1.0.0 — pulseofp3.org/platform
   ld.textContent = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'WebPage',
-    name: 'The P3 Web App — Go Deeper on the Big Screen',
+    name: 'P3 Platform: Free Mentors, Career Tools and Opportunities',
     url: 'https://www.pulseofp3.org/platform',
-    description: 'Everything from the P3 app, plus web-only tools — Conversations with your mentor, the Pulse AI career coach, and Career Compass. Same account, bigger screen.',
+    description: 'P3\\'s free platform for students: vetted mentors, career tools, milestone pathways and 200+ opportunities a month, on your phone and in your browser.',
     publisher: {
       '@type': 'Organization',
       name: 'The Pulse of Perseverance Project',
@@ -229,6 +237,8 @@ const js = `/* platform-combined.js v1.0.0 — pulseofp3.org/platform
     });
   }
 
+  ${sharedJs}
+
   // Analytics stub — swap for Amplitude (project 665873) when we wire it
   function waTrack(name, props) {
     if (window.console && console.debug) console.debug('[wa-event]', name, props || {});
@@ -245,5 +255,5 @@ const js = `/* platform-combined.js v1.0.0 — pulseofp3.org/platform
 // copied here as p3-rail.js by site-chrome/apply-rail.py), appended verbatim to the bundle.
 let rail = "";
 try { rail = "\n/* p3-rail:start */\n" + readFileSync(new URL("./p3-rail.js", import.meta.url), "utf8").trimEnd() + "\n/* p3-rail:end */\n"; } catch {}
-writeFileSync(new URL("./platform-combined.js", import.meta.url), js + rail);
-console.log(`platform-combined.js written (${Math.round(js.length / 1024)} KB, ${renames.length} classes renamed)`);
+writeFileSync(new URL(`./${OUT}`, import.meta.url), js + rail);
+console.log(`${OUT} written from ${IN} (${Math.round(js.length / 1024)} KB, ${renames.length} classes renamed)`);
