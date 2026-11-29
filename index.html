@@ -282,14 +282,16 @@ a { text-decoration: none; color: inherit; }
    Compass), a deliberate exception to the crimson-accent rule (per handoff) */
 .fi-conv    { background: linear-gradient(135deg, #E25454, #C42F34); box-shadow: 0 6px 16px rgba(217,58,58,0.28); }
 .fi-pulse   { background: linear-gradient(135deg, #8B78E8, #6A55CE); box-shadow: 0 6px 16px rgba(122,102,219,0.32); }
-.fi-compass { background: linear-gradient(135deg, #9D8CEE, #7B66DC); box-shadow: 0 6px 16px rgba(140,123,230,0.32); }
+/* Pathways orange, Opportunities purple to match the app's "Recommended" picks (Thomas, Nov 28 2026) */
+.fi-compass { background: linear-gradient(135deg, #F39152, #DC5E2E); box-shadow: 0 6px 16px rgba(220,94,46,0.30); }
+.fi-opps { background: linear-gradient(135deg, #9D8CEE, #7B66DC); box-shadow: 0 6px 16px rgba(140,123,230,0.32); }
 .fi-mile    { background: linear-gradient(135deg, #6B1624, #42101C); box-shadow: 0 6px 16px rgba(74,16,32,0.35); }
 /* Mentors and Opportunities have no emblem of their own: they carry the web app's nav glyph, on an ember and a
    gold so the row reads as five colours, not three reds (Thomas, Nov 28 2026). Purple stays with the AI tools. */
 .fi-match   { background: linear-gradient(135deg, #F39152, #DC5E2E); box-shadow: 0 6px 16px rgba(220,94,46,0.30); }
 .fi-tile .fi-png { width: 42px; height: 42px; display: block; }
 .fi-out { background: linear-gradient(135deg, #EDB24C, #CC8520); box-shadow: 0 6px 16px rgba(204,133,32,0.30); }
-.fi-opps svg { width: 34px; height: 34px; }
+.fi-opps svg { width: 40px; height: 40px; }
 
 /* Feature pills used on showcase rows */
 .feat-pill {
@@ -373,7 +375,7 @@ a { text-decoration: none; color: inherit; }
   .pmap .fi { flex: 1 1 0; width: auto; min-width: 0; padding: 10px 0 8px; gap: 7px; border-radius: 14px; font-size: clamp(9.5px, 2.7vw, 10.5px); letter-spacing: -0.1px; }
   .pmap .fi-tile { width: 46px; height: 46px; border-radius: 12px; }
   .pmap .fi-tile svg { width: 29px; height: 29px; }
-  .pmap .fi-opps svg { width: 25px; height: 25px; }
+  .pmap .fi-opps svg { width: 29px; height: 29px; }
   .fi-timer { width: 40px; height: 3px; }
   .pmap .fi-tile .fi-png { width: 31px; height: 31px; }
   .showcase.xp .fr { padding: 22px 6px 18px; }
@@ -984,7 +986,7 @@ a { text-decoration: none; color: inherit; }
   <nav class="pmap" aria-label="Platform features">
     <a href="#fr-mentors" class="fi" data-xp-tab="fr-mentors" data-wa-event="platform_feature_tab" data-wa-source="fr-mentors"><span class="fi-tile fi-conv"><img class="fi-png" src="images/mentorship-icon.png" alt=""></span>Mentorship<span class="fi-timer" aria-hidden="true"><i></i></span></a>
     <a href="#fr-journey" class="fi" data-xp-tab="fr-journey" data-wa-event="platform_feature_tab" data-wa-source="fr-journey"><span class="fi-tile fi-mile"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="mile-fi"><rect width="24" height="24" fill="#fff"/><path d="M13.4 20.4 8.8 16.6l5.4-3.7-3-2.6 1.2-1.8" fill="none" stroke="#000" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></mask></defs><path d="M2.8 20.8 12.4 6.4 21.2 20.8Z" mask="url(#mile-fi)"/><path d="M12.4 6.4V1" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" fill="none"/><path d="M12.4 1.1h4.8l-1.45 2.15 1.45 2.15h-4.8Z"/></svg></span>Milestones<span class="fi-timer" aria-hidden="true"><i></i></span></a>
-    <a href="#fr-opps" class="fi" data-xp-tab="fr-opps" data-wa-event="platform_feature_tab" data-wa-source="fr-opps"><span class="fi-tile fi-match fi-opps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path fill-rule="evenodd" clip-rule="evenodd" d="M9.4 3.4h5.2A2.6 2.6 0 0 1 17.2 6v1h2A2.8 2.8 0 0 1 22 9.8v7.4a2.8 2.8 0 0 1-2.8 2.8H4.8A2.8 2.8 0 0 1 2 17.2V9.8A2.8 2.8 0 0 1 4.8 7h2V6A2.6 2.6 0 0 1 9.4 3.4Zm.2 3.6h4.8v-.9a.6.6 0 0 0-.6-.6H10.2a.6.6 0 0 0-.6.6Z"/></svg></span>Opportunities<span class="fi-timer" aria-hidden="true"><i></i></span></a>
+    <a href="#fr-opps" class="fi" data-xp-tab="fr-opps" data-wa-event="platform_feature_tab" data-wa-source="fr-opps"><span class="fi-tile fi-opps"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="opp-fi"><rect width="24" height="24" fill="#fff"/><path d="M2.6 15.6 12 17.6 21.4 15.6" fill="none" stroke="#000" stroke-width="1.3" stroke-linejoin="round" stroke-linecap="round"/><rect x="10.75" y="16.2" width="2.5" height="2.9" rx="0.7" fill="#000"/></mask></defs><path d="M4.60 3.30 L5.42 5.07 L7.36 5.30 L5.92 6.63 L6.30 8.55 L4.60 7.59 L2.90 8.55 L3.28 6.63 L1.84 5.30 L3.78 5.07ZM12.00 0.80 L12.93 2.82 L15.14 3.08 L13.51 4.59 L13.94 6.77 L12.00 5.68 L10.06 6.77 L10.49 4.59 L8.86 3.08 L11.07 2.82ZM19.40 3.30 L20.22 5.07 L22.16 5.30 L20.72 6.63 L21.10 8.55 L19.40 7.59 L17.70 8.55 L18.08 6.63 L16.64 5.30 L18.58 5.07Z" stroke="currentColor" stroke-width="0.9" stroke-linejoin="round"/><path d="M9.3 11.6V10.4a1.4 1.4 0 0 1 1.4-1.4h2.6a1.4 1.4 0 0 1 1.4 1.4v1.2" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/><rect x="2.6" y="11.4" width="18.8" height="10.6" rx="2.4" mask="url(#opp-fi)"/></svg></span>Opportunities<span class="fi-timer" aria-hidden="true"><i></i></span></a>
     <a href="#fr-career" class="fi" data-xp-tab="fr-career" data-wa-event="platform_feature_tab" data-wa-source="fr-career"><span class="fi-tile fi-compass"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><g><path d="M12 0.9 13.34 5.13 10.66 5.13Z"/><path d="M23.1 12 18.87 10.66 18.87 13.34Z"/><path d="M0.9 12 5.13 10.66 5.13 13.34Z"/><path fill-rule="evenodd" d="M12 5A7 7 0 1 0 12 19A7 7 0 1 0 12 5ZM12 6.8A5.2 5.2 0 1 0 12 17.2A5.2 5.2 0 1 0 12 6.8Z"/><path d="M10.7 6.8 13.3 6.8 12.85 9.05 11.15 9.05Z"/><path d="M11.15 9.05 12.85 9.05 14.3 18.7 12 22.4 9.7 18.7Z"/></g><g opacity="0.5"><path d="M18.5 5.5 16.11 6.34 17.66 7.89Z"/><path d="M18.5 18.5 17.66 16.11 16.11 17.66Z"/><path d="M5.5 18.5 7.89 17.66 6.34 16.11Z"/><path d="M5.5 5.5 6.34 7.89 7.89 6.34Z"/></g></svg></span>Pathways<span class="fi-timer" aria-hidden="true"><i></i></span></a>
     <a href="#fr-outcomes" class="fi" data-xp-tab="fr-outcomes" data-wa-event="platform_feature_tab" data-wa-source="fr-outcomes"><span class="fi-tile fi-out"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><defs><mask id="out-fi"><rect width="24" height="24" fill="#fff"/><path d="M12 4.6 12.9 6.6 15.1 6.8 13.4 8.2 13.9 10.4 12 9.2 10.1 10.4 10.6 8.2 8.9 6.8 11.1 6.6Z" fill="#000"/></mask></defs><path d="M6.8 2.4h10.4v6.2a5.2 5.2 0 0 1-10.4 0Z" mask="url(#out-fi)"/><path d="M6.8 4.4H4.3a1 1 0 0 0-1 1.1c.2 2.6 1.7 4.4 4 4.8M17.2 4.4h2.5a1 1 0 0 1 1 1.1c-.2 2.6-1.7 4.4-4 4.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/><path d="M10.9 13.4h2.2v3.6h-2.2z"/><rect x="7" y="16.8" width="10" height="4.4" rx="1.4"/></svg></span>Outcomes<span class="fi-timer" aria-hidden="true"><i></i></span></a>
   </nav>
@@ -1111,7 +1113,7 @@ a { text-decoration: none; color: inherit; }
         <ul>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Progress rings</strong> for every mentee, at a glance</span></li>
           <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>Latest milestones</strong> and what each mentee is working on next</span></li>
-          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>For schools and programs</strong>: cohort outcomes in <a href="https://enterprise.pulseofp3.org/overview" class="fr-link" data-wa-event="partner_learn_more_click" data-wa-source="outcomes">P3 Enterprise</a></span></li>
+          <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><strong>For schools and programs</strong>: cohort outcomes in <a href="https://enterprise.pulseofp3.org/overview" class="fr-link" data-wa-event="partner_learn_more_click" data-wa-source="outcomes">Enterprise</a></span></li>
         </ul>
       </div>
       <div class="fr-visual dual">
@@ -1294,7 +1296,7 @@ a { text-decoration: none; color: inherit; }
       <h4 class="p3-footer-col-title">About</h4>
       <a href="https://pulseofp3.org/about/about" class="p3-footer-link">Our Story</a>
       <a href="https://pulseofp3.org/about/about#team" class="p3-footer-link">Team</a>
-      <a href="https://drive.google.com/file/d/1IrFocCsboO6mLZsG3GAlHjmKv_V7a9Sn/view?usp=drive_link" class="p3-footer-link">Annual Report</a>
+      <a href="https://drive.google.com/file/d/1Z4Ut00CNDaDnOla9-gCBinfzL8AKMzG2/view?usp=drive_link" class="p3-footer-link" target="_blank" rel="noopener">Annual Report</a>
       <a href="/about/about#press" class="p3-footer-link">Press</a>
     </div>
     <div class="p3-footer-col">
